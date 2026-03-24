@@ -1,0 +1,28 @@
+black_propaganda:
+  short: Black Propaganda
+  description: (Noun) False or unverified propaganda, especially appearing to originate from an enemy's own sources; disinformation.
+  group: Terms
+dezinformatsiya:
+  short: Dezinformatsiya
+  description: (Noun) disinformation, especially in the context of the former Soviet Union
+  group: Terms
+ponzi_scheme:
+  short: Ponzi Scheme
+  description: (Noun) A fraudulent scheme where earlier investors are paid with the money taken from new investors, giving the impression that the scheme is a viable investment.
+  group: Terms
+paradise-papers:
+  short: Paradise Papers
+  description: (noun) Is a global investigation into the offshore activities of some of the world’s most powerful people and companies.
+  group: Terms
+cypherpunk:
+  short: Cypherpunk
+  description: (noun; computing) A person with an interest in encryption and privacy, especially one who uses encrypted email.
+  group: Terms
+genesis_block:
+  short: Genesis Block
+  description: (noun) A genesis block is the first block of a block chain.
+  group: Terms
+davos:
+  short: Davos
+  description: (metonymic) An annual meeting of business leaders, major politicians, economists, and other celebrities hosted by the World Economic Forum in the town of Davos, Switzerland at the end of January.
+  group: Terms

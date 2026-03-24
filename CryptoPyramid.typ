@@ -1,43 +1,82 @@
+#import "@preview/oxifmt:1.0.0": strfmt
+#import "@preview/glossy:0.9.0": *
+
+// ╭────────╮
+// │ Styles │
+// ╰────────╯
 #set page(paper: "us-letter", numbering: "1")
 #set heading(numbering: "1.1")
-#set text(size: 12pt)
+#set text(
+  size: 12pt,
+)
 #set quote(block: true)
 
 #show link: set text(fill: blue.darken(60%))
 
-#import "@preview/glossy:0.9.0": *
-#let glossary-data = (
-  black-propaganda: (
-    short: "Black Propaganda",
-    description: "(Noun) False or unverified propaganda, especially appearing to originate from an enemy's own sources; disinformation."
-  ),
-  dezinformatsiya: (
-    short: "Dezinformatsiya",
-    description: "(Noun) disinformation, especially in the context of the former Soviet Union",
-  ),
-  ponzi-scheme: (
-    short: "Ponzi Scheme",
-    description: "(Noun) A fraudulent scheme where earlier investors are paid with the money taken from new investors, giving the impression that the scheme is a viable investment."
-  ),
-  paradise-papers: (
-    short: "Paradise Papers",
-    description: "(noun) Is a global investigation into the offshore activities of some of the world’s most powerful people and companies.",
-  ),
-  cypherpunk: (
-    short: "Cypherpunk",
-    description: "(noun; computing) A person with an interest in encryption and privacy, especially one who uses encrypted email.",
-  ),
-  genesis-block: (
-    short: "Genesis Block",
-    description: "(noun) A genesis block is the first block of a block chain.",
-  ),
-  davos: (
-    short: "Davos",
-    description: "(metonymic) An annual meeting of business leaders, major politicians, economists, and other celebrities hosted by the World Economic Forum in the town of Davos, Switzerland at the end of January.",
-  ),
-)
-#show: init-glossary.with(glossary-data)
+#show: init-glossary.with(yaml("glossary.yml"))
 
+#show heading.where(level: 1): it => {
+  set align(center)
+  pagebreak(weak: true) 
+  it
+}
+
+// ╭───────────╮
+// │ Structure │
+// ╰───────────╯
+#let jmail(efta, body) = {
+  quote(attribution: [#link("https://jmail.world/thread/" + efta + "?view=inbox")[#efta]], body)
+}
+
+#let usd(amt) = {
+  set text(
+    weight: "bold",
+    fill: black,
+  )
+
+  strfmt("${}", str(calc.round(amt, digits: 2)), fmt-thousands-separator: ",")
+}
+
+#let btc(amt) = {
+  set text(
+    weight: "bold",
+    fill: black,
+  )
+
+  strfmt("{} 󰠓", str(calc.round(amt, digits: 0)), fmt-thousands-separator: ",")
+}
+
+#let wikipedia(url, body) = {
+  set text(style: "italic")
+  quote(attribution: [#link(url)[Wikipedia]])[
+    ``#text(body)``
+  ]
+}
+
+#let news-article(url, title, source, date, body) = {
+  set text(style: "italic")
+  quote(attribution: [#link(url)[#title] - #source, #date])[
+    ``#text(body)``
+  ]
+}
+
+#let email-subquote(sender, body) = {
+  set text(
+    fill: black,
+    style: "italic",
+  )
+  text(weight: "bold")[
+    #sender
+  ]
+
+  text[
+    :``#body``
+  ]
+}
+
+// ╭──────────╮
+// │ Document │
+// ╰──────────╯
 #align(center + horizon)[
   #text(size: 24pt, weight: "bold")[The Crypto Pyramid v0.1.0] \
   #v(2em)
@@ -53,11 +92,7 @@
   The role of nonmilitary means of achieving political and strategic goals has grown, and, in many cases, they have exceeded the power of force of weapons in their effectiveness. … All this is supplemented by military means of a concealed character.
 ]
 
-#pagebreak()
-
 #outline(indent: auto)
-
-#pagebreak()
 
 = Introduction
 
@@ -73,7 +108,7 @@ Epstein, Israel (Mossad), and Russia (KGB, FSB, StB, GRU, etc). For instance:
 - #link("https://www.reddit.com/r/Epstein/comments/1rm6gen/a_battle_for_the_skies_trump_vs_epstein_vs_el_al/")[A Battle for the Skies, Trump vs Epstein vs El Al & How a Shower of Metal Changed Everything] - A discussion about the financial battle between Epstein & Trump over Pan Am Airlines during the leadup to the Lockerbie bombing. My analysis concludes w/ how this is an organized effort to seize or destroy Pan Am coordinate by Israel - all because it wouldn't listen to Israel and kept getting bombed.
 
 This time I want to talk about another time all of them connect, as well as some new faces that
-we've seen in the files. Specifically around Bitcoin.
+we've seen in the files. Specifically around Bitcoin 󰠓.
 
 I happened to think about Bitcoin and its utility for crimes - I then remembered that the creator
 of Bitcoin is anonymous. Now I have no plans on accusing the one and only Jeffrey Epstein of
@@ -101,7 +136,7 @@ disinformation campaigns.
 
 In fact Russia has been using fake social media accounts powered by artificial intelligence to spread it in the US and other countries.
 
-#quote(attribution: [#link("https://www.npr.org/2024/07/09/g-s1-9010/russia-bot-farm-ai-disinformation")[U.S. says Russian bot farm used AI to impersonate Americans] NPR, July 9th 2024])[
+#news-article("https://www.npr.org/2024/07/09/g-s1-9010/russia-bot-farm-ai-disinformation", "U.S. says Russian bot farm used AI to impersonate Americans", "NPR", "July 9th 2024")[
   The U.S. Department of Justice said it disrupted a Russian propaganda campaign using fake social media accounts, powered by artificial intelligence, to spread disinformation in the U.S. and other countries.
 
   The bot farm used AI to create profiles impersonating Americans on X, formerly known as Twitter, and to post support for Russia's war in Ukraine and other pro-Kremlin narratives.
@@ -115,7 +150,7 @@ Then, there has been a rise in supply chain attacks. A lot of them on open sourc
 
 Then, there was the Jia Tan case.
 
-#quote(attribution: [#link("https://www.wired.com/story/jia-tan-xz-backdoor/")[The Mystery of ‘Jia Tan,’ the XZ Backdoor Mastermind] Wired, April 3rd 2024])[
+#news-article("https://www.wired.com/story/jia-tan-xz-backdoor/", "The Mystery of ‘Jia Tan,’ the XZ Backdoor Mastermind", "Wired", "April 3rd 2024")[
   The thwarted XZ Utils supply chain attack was years in the making. 
   Now, clues suggest nation-state hackers were behind the persona that inserted the malicious code.
 ]
@@ -126,11 +161,15 @@ I understand that this may sound insane and I promise this all links back to Jef
 bear with me as I attempt to explain a very long term financial warfare strategy that Jeffrey
 Epstein, Donald Trump and many others have been contributing to.
 
-#pagebreak()
-
 = A Timeline of Events
 
+#[
 == The Pre-2000s
+
+#show heading.where(level: 2): it => {
+  pagebreak(weak: true) 
+  it
+}
 
 === The 1920s
 
@@ -145,7 +184,7 @@ In 1923, #link("https://www.historyofinformation.com/detail.php?id=5069")[Joseph
 In the late 1980s a company called #text(style: "italic")[Towers Financial Corporation] is created. 
 The founder Steven Hoffenberg hired Jeffrey Epstein as a paid consultant shortly afterwards.
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Towers_Financial_Corporation")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Towers_Financial_Corporation")[
   Towers Financial Corporation was a debt collection agency based in Manhattan in New York City. 
   Between 1988 and 1993, Towers Financial ran a Ponzi scheme that was the largest financial fraud in American history prior to Bernie Madoff's being uncovered.
 ]
@@ -159,7 +198,7 @@ The founder Steven Hoffenberg hired Jeffrey Epstein as a paid consultant shortly
 Leading up to the 2008 Financial Crisis Epstein's firm #link("https://en.wikipedia.org/w/index.php?title=Jeffrey_Epstein&oldid=1344679689#J._Epstein_&_Company_(1988%E2%80%932019")[Financial Trust Company], was a major investor in "Bear Stearns High-Grade Structured Credit Strategies Enhanced Leverage Hedge Fund". 
 It's important to note that Epstein was not responsible for the financial crisis and he most certainly lost a lot of money in the collapse of Bear Stearns.
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/2008_financial_crisis")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/2008_financial_crisis")[
   The 2008 financial crisis, the worst since the Great Depression, stemmed from cheap credit and loose lending that inflated a housing bubble. When mortgage defaults rose, major institutions unraveled, culminating in Lehman Brothers' collapse and a global recession. The fallout brought widespread job losses and foreclosures and led to government bailouts and reforms like the Dodd-Frank Act.
 ]
 
@@ -167,11 +206,11 @@ It's important to note that Epstein was not responsible for the financial crisis
 
 According to the International Consortium of Investigative Journalists (ICIJ) Epstein's fortune is traced to the #link("https://www.icij.org/investigations/paradise-papers/")[Paradise Papers] - and thus the #link("https://www.icij.org/investigations/panama-papers/")[Panama Papers].
 
-#quote(attribution: [#link("https://www.icij.org/investigations/paradise-papers/jeffrey-epsteins-offshore-fortune-traced-to-paradise-papers/")[ICIJ, July 18th 2019]])[
+#news-article("https://www.icij.org/investigations/paradise-papers/jeffrey-epsteins-offshore-fortune-traced-to-paradise-papers/", "Jeffrey Epstein’s offshore fortune traced to Paradise Papers", "ICIJ", "July 18th 2019")[
   Fresh revelations from ICIJ investigations, raise the likelihood that sex offender Jeffrey Epstein cloaked his fortune in a series of offshore shell companies registered in notoriously secretive tax havens.
 ]
 
-==== The Bitcoin Whitepaper
+==== The Bitcoin 󰠓 Whitepaper
 
 On October 31st 2008 a whitepaper is published to a cryptography mailing list titled "#link("https://www.ussc.gov/sites/default/files/pdf/training/annual-national-training-seminar/2018/Emerging_Tech_Bitcoin_Crypto.pdf")[Bitcoin: A Peer-to-Peer Electronic Cash System]".
 The whitepaper is penned by a pseudonym for an unknown entity named "Satoshi Nakamoto". 
@@ -185,7 +224,7 @@ Their names aren't necessarily important to this part, but you can see the links
 
 ==== The Conviction
 
-#quote(attribution: [#link("https://www.theguardian.com/world/2008/jul/02/usa.internationalcrime1")[Epstein: US billionaire jailed for soliciting underage sex] The Guardiann, July 1st 2008])[
+#news-article("https://www.theguardian.com/world/2008/jul/02/usa.internationalcrime1", "Epstein: US billionaire jailed for soliciting underage sex","Guardian", "July 1st 2008")[
   One of America's richest men, who holidayed with Prince Andrew and lent his private jet to Bill Clinton, has begun serving an 18-month jail term after pleading guilty to soliciting sex from girls as young as 14.
 
   Billionaire Jeffrey Epstein, 55, faces a year of house arrest after he is released from prison in Florida.
@@ -198,7 +237,7 @@ It's important to note the end date of his entire sentence as even though he got
 
 ==== The Russo-Georgian War
 
-#quote(attribution: [#link("https://warroom.armywarcollege.edu/articles/enduring-impact/")[THE ENDURING IMPACT OF THE 2008 RUSSO-GEORGIAN WAR] The War Room Journal, December 19th 2024])[
+#news-article("https://warroom.armywarcollege.edu/articles/enduring-impact/", "THE ENDURING IMPACT OF THE 2008 RUSSO-GEORGIAN WAR",  "The War Room Journal", "December 19th 2024")[
   Before the term “hybrid war” became widely recognized, the 2008 Russo-Georgian War offered an early example of cyber tactics in modern conflicts.
   For the first time in history alongside traditional combat, Russia launched cyberattacks targeting Georgia’s government websites, media outlets, and financial institutions, causing confusion and disrupting communication.
   These attacks extended the conflict into the digital domain, demonstrating how information and infrastructure could be weaponized.
@@ -214,7 +253,7 @@ This move is effectively a cyber flash-bang for leadership.
 
 ==== Genesis
 
-In 2009, Satoshi launches the Bitcoin network, along w/ mining the first block - The Gensis Block.
+In 2009, Satoshi launches the Bitcoin 󰠓 network, along w/ mining the first block - The Gensis Block.
 
 I won't be explaining Bitcoin in its entirety because it's quite the system, but I encourage people to check it out though as the technology is very neat and is built on the foundations of a lot of other really cool technologies.
 
@@ -235,46 +274,51 @@ It makes a political statement on the failures of the traditional banking system
 
 On September 17th we see an email discussion between John Markoff and Epstein discussing crypto people:
 
-#quote(attribution: [#link("https://jmail.world/thread/vol00009-efta00770477-pdf?view=inbox")[EFTA00770477]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("vol00009-efta00770477-pdf")[
+  #email-subquote("Epstein")[
     john, what would be a good time to call?
+  ]
 
-  #text(weight: "bold")[Markoff]:
+  #email-subquote("Markoff")[
     what an intriguing idea...
 
     so here are some names...
     Paul Kocher       Cryptography Inc.
     George Ledin      Sonoma State University
     Whitfield Diffie  Inventor of public key crypto
+  ]
 ]
 
 ==== Making Money of Virtual Money is Great
 
 On November 25th 2009, we see an email from Boris Nikolic talking about Epstein's goal:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02436105?view=inbox")[EFTA02436105]])[
-  #text(weight: "bold")[Nikolic]:
+#jmail("EFTA02436105")[
+  #email-subquote("Nikolic")[
     Discussion about your goal of making money of virtual money is great.
 
     A good friend of mine did something similar — he made a huge amount of money (close to 18, but recently lost a lot as well).
     .....
+  ]
 ]
 
 ==== The Big Idea
 
-On December 7th, we see an email chain between Boris Nikolic and Epstei talkig about financial systems:
+On December 7th, we see an email chain between Boris Nikolic and Epstein talking about financial systems:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02434145?view=inbox")[EFTA02434145]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA02434145")[
+  #email-subquote("Epstein")[
     The big idea and one that will make you rich beyond comprehension , is that we should craft a new financial system. global, currency„ the financial is still antiquated, religion has changed more than money. attacking problems from a martians viewpoint,. disease should be looked at as uncovering the disease algorithm , not solving one example and then on to the next.. the problem s not intractable
+  ]
 
-  #text(weight: "bold")[Nikolic]:
+  #email-subquote("Nikolic")[
     Agree with you.
 
     It is purplexing that currency did not change much. True, we are not exchanging sheep for bread but on the larger scale we did not advance much. Any improvement of that system would create incredible wealth.
 
     Getting rich would be great, although based on our conversation - this might create problems on its own. Somehow, I do NOT worry about that right now ;)
     .....
+  ]
 ]
 
 == The 2010s
@@ -283,14 +327,14 @@ On December 7th, we see an email chain between Boris Nikolic and Epstei talkig a
 
 ==== The First Bitcoin Pizza Day
 
-The most widely recognized commercial transaction involving Bitcoin happens on May 22, 2010. 
+The most widely recognized commercial transaction involving Bitcoin 󰠓 happens on May 22, 2010. 
 In the cryptocurrency community they call it "#link("https://www.investopedia.com/news/bitcoin-pizza-day-celebrating-20-million-pizza-order/")[Bitcoin Pizza Day]".
 
 No we aren't going down that road, this is not about that kind of pizza.
 
-It was a trade for pizza. Effectively, one person sent another person 10,000 BTC for two large Papa John's pizzas.
+It was a trade for pizza. Effectively, one person sent another person #btc(10000) for two large Papa John's pizzas.
 
-This puts 10,000 BTC at approximately \$41 USD - funnily enough in '24/25 this would be over \$1 billion dollars.
+This puts #btc(10000) at approximately #usd(41) - funnily enough in '24/25 this would be over \$1 billion dollars.
 
 This transaction is significant though because it proves that digital currency has practical real world uses - and ties it back to value in USD.
 
@@ -298,43 +342,52 @@ This transaction is significant though because it proves that digital currency h
 
 On March 16th we can see an email from Epstein to Dan Dubno asking why Dan hasn't found him the person he is looking for:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02429040?view=inbox")[EFTA02429040]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA02429040")[
+  #email-subquote("Epstein")[
     what are you doing?? you still have not found me a code theory crypto person
+  ]
 
-  #text(weight: "bold")[Dubno]:
+  #email-subquote("Dubno")[
     What number can I call and when
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     tomorrow
+  ]
 
-  #text(weight: "bold")[Dubno]:
+  #email-subquote("Dubno")[
     Ok.
     You will be in NYC????
+  ]
 ]
 
 ==== Larry's Dinner w/ Ehud
 
 On September 20th 2010, we see an email chain between Lesley Groff, Larry Summers, and Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02422305?view=inbox")[EFTA02422305]])[
-  #text(weight: "bold")[Groff]:
+#jmail("EFTA02422305")[
+  #email-subquote("Groff")[
     Hello Larry. I have left time on wed evening , so you may have time one on one with Jeffrey for follow up, if you so choose.
 
     Lesley
     Assistant to Jeffrey Epstein
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     What time is dinner
+  ]
 
-  #text(weight: "bold")[Groff]:
+  #email-subquote("Groff")[
     Fyi! (Nili has confirmed a 7:30 dinner time with REDACTED
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     reply , whatever time you get there, don't worry,, ehud will be arriving at 730
+  ]
 
-  #text(weight: "bold")[Groff]:
+  #email-subquote("Groff")[
     He actually just emailed me back he will make it but could be late...and yes, I emailed back asking if his wife could join him ...
+  ]
 ]
 
 === 2011
@@ -349,41 +402,47 @@ As early as Jan 17th we see Epstein reach out to Pierce, looking to setup a meet
 
 Brace yourselves this name is going to come up a lot as this relationship will continue all the way up to Epstein's death.
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01834733?view=inbox")[EFTA01834733] Emails between Epstein and Pierce])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA01834733")[
+  #email-subquote("Epstein")[
     is this the best contact as the brock \@evertune get s returned
+  ]
 
-  #text(weight: "bold")[Pierce]:
+  #email-subquote("Pierc")[
     This is my main email address. Not sure what happened with the evertune address. Hope you are well. Thank you again for having Olga and me. Best regards,
+  ]
 ]
 
 ===== Jason Calacanis
 
 On June 4th 2011, we can see some emails between Jason Calacanis and Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01992768?view=inbox")[EFTA01992768]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA01992768")[
+  #email-subquote("Epstein")[
     I would like to get in touch with the bit coin guys. I m happy to see you doing well
+  ]
 
   #text(weight: "bold")[Calacanis]:
+  #email-subquote("Calacanis")[
     hey pal... running out to a kids birthday party. will dig up their info.
 
     so you know, these are folks who are not trying to build a business. they are the crazy open source folks who are radicals. their motivation is more inline with Wikileaks or wikipedia
+  ]
 ]
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02002675?view=inbox")[EFTA02002675]])[
-  #text(weight: "bold")[Calacanis]:
+#jmail("EFTA02002675")[
+  #email-subquote("Calacanis")[
     tech lead: Gavin Andresen: escrow guy — Amir will be in Europe this summer and in September i think... will ping you for coffee.
 
     best j
+  ]
 ]
 
 ===== Gavin Andresen
 
 On June 13th we can see emails between Lesley Groff, John Brockman and Epstein about trying to setup a meeting w/ Andresen.
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01862040?view=inbox")[EFTA01862040]])[
-  #text(weight: "bold")[Brockman]:
+#jmail("EFTA01862040")[
+  #email-subquote("Brockman")[
     Alas...only email, like you……..
 
     His email is he was on holiday when I got in touch with him, and I don't know if he'll be back yet. Hope that helps though!
@@ -391,17 +450,21 @@ On June 13th we can see emails between Lesley Groff, John Brockman and Epstein a
     Out of options. Sony,
 
     JB
-  #text(weight: "bold")[Epstein]:
+  ]
+
+  #email-subquote("Epstein")[
     got him
+  ]
 ]
 
 The to email is redacted in the link provided, but subsequent emails - as well as the signature, proves this is John Brockman:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02540094?view=inbox")[EFTA02540094]])[
-  #text(weight: "bold")[Groff]:
+#jmail("EFTA02540094")[
+  #email-subquote("Groff")[
     Is Gavin Andresen the man you want me to try and set up a 2hour meeting with Friday or Saturday in Boston? (John Brockman sent the email address to us)
 
     Please let me know....
+  ]
 ]
 
 ==== Satoshi's Departure and Gavin's Talk
@@ -415,7 +478,7 @@ However it get's more interesting.
 
 The emails between Gavin and Epstein discused earlier? Those happened a few days before this talk w/ the CIA.
 
-#quote(attribution: [#link("https://protos.com/new-epstein-files-reveal-contact-with-bitcoin-dev-andresen-before-cia-briefing/")[New Epstein files reveal contact with Bitcoin dev Andresen before CIA briefing] Protos, Feb 2nd 2026])[
+#news-article("https://protos.com/new-epstein-files-reveal-contact-with-bitcoin-dev-andresen-before-cia-briefing/", "New Epstein files reveal contact with Bitcoin dev Andresen before CIA briefing", "Protos", "Feb 2nd 2026")[
   New emails released by the US Justice Department as part of its Epstein Files disclosures reveal that Jeffrey Epstein emailed Gavin Andresen two days prior to Andresen visiting the CIA headquarters to discuss Bitcoin in June 2011.
 ]
 
@@ -423,19 +486,21 @@ The emails between Gavin and Epstein discused earlier? Those happened a few days
 
 On Februrary 15th 2011, we can see an email sent from Epstein to Larry Summers:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01796490?view=inbox")[EFTA01796490]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA01796490")[
+  #email-subquote("Epstein")[
     http://www.guardian.co.uk/business/2011/feb/10/imf-boss-calls-for-world-currency?intcmp=239
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Currency refrom has been a french obsession.
+  ]
 ]
 
 === 2012
 
 ==== The Milken Global Conference
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Milken_Institute")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Milken_Institute")[
   The Milken Institute is an American independent, nonpartisan economic think tank based in Santa Monica, California, with offices in Washington, D.C., New York, Miami, London, Abu Dhabi, and Singapore.
   It publishes research and hosts conferences that apply market-based principles and financial innovations to social issues in the United States and internationally. 
   The institute is a 501(c)(3) nonprofit organization and presents itself as non-ideological.
@@ -445,53 +510,60 @@ On Februrary 15th 2011, we can see an email sent from Epstein to Larry Summers:
 
 In March 2012, we can see emails between Epstein & Brock Pierce discussing how Pierce has been tasked w/ creating a "virtual currency panel", and asking Epstein for his assistance.
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01840666?view=inbox")[EFTA01840666]])[
-  #text(weight: "bold")[Pierce]:
+#jmail("EFTA01840666")[
+  #email-subquote("Pierce")[
     Milken asked me to put a virtual currency panel together for Milken Global. Need to do this ASAP. What do you think about Bitcoin? Can you make an intro?
     Best regards,
     Brock Pierce
+  ]
 ]
 
 Epstein responds twice:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01839800?view=inbox")[EFTA01839800]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA01839800")[
+  #email-subquote("Epstein")[
     donald
+  ]
 ]
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01839597?view=inbox")[EFTA01839597]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA01839597")[
+  #email-subquote("Epstein")[
     yes, will do
+  ]
 ]
 
 ==== The New Russian
 
 On May 1st 2012, we see another email chain between Brock Pierce and Epstein talking about a new Russian woman:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01885207?view=inbox")[EFTA01885207]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA01885207")[
+  #email-subquote("Epstein")[
     my new russian , is in la working she knows no one , if you could help her see some of I.a. .. I would appreicate it
+  ]
 
-  #text(weight: "bold")[Pierce]:
+  #email-subquote("Pierce")[
     Meant to invite her out on Saturday. Slipped. Sorry. Will see if she's around tonight.
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     no she already left... thanks
+  ]
 
-  #text(weight: "bold")[Pierce]:
+  #email-subquote("Pierce")[ 
     I know a girl in NY you may like. How should I introduce you?
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     details. ? she can come to meet when others are there,
+  ]
 ]
 
 ==== Coinbase is Founded
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Coinbase")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Coinbase")[
   Coinbase Global, Inc. is an American cryptocurrency exchange.
   It was founded in 2012 by Brian Armstrong and Fred Ehrsam.
 ]
-
 
 Their vision was to 'demystify' Bitcoin to make it easier to use as an online payment system like PayPal.
 
@@ -499,32 +571,37 @@ Their vision was to 'demystify' Bitcoin to make it easier to use as an online pa
 
 On August 29th 2012, we can see an email conversation between Brock Pierce and Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01889353?view=inbox")[EFTA01889353]])[
-  #text(weight: "bold")[Pierce]:
+#jmail("EFTA01889353")[
+  #email-subquote("Pierce")[
     I'll be in town from September 4th to the 8th. Currently in Moscow. Next stop Kiev and then Odessa. :-)
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     take photos and find me a present
+  ]
 
-  #text(weight: "bold")[Pierce]:
+  #email-subquote("Pierce")[
     Will do. :-)
+  ]
 ]
 
 Then on September 1st 2012, we can see a follow up - most likely the "present":
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01892281?view=inbox")[EFTA01892281]])[
-  #text(weight: "bold")[Pierce]:
+#jmail("EFTA01892281")[
+  #email-subquote("Pierce")[
     The Ukraine is now my favorite country. :-)
+  ]
 ]
 
 ==== Revamping the Financial System with Jem Bendell
 
 In September 2012 we can see an email chain form w/ Jem Bendell and Epstein has some interesting remarks:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02721858?view=inbox")[EFTA02721858]])[
+#jmail("EFTA02721858")[
   ....
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     revamp the financial system/ markets
+  ]
   ....
 ]
 
@@ -532,32 +609,39 @@ In September 2012 we can see an email chain form w/ Jem Bendell and Epstein has 
 
 In September 30th 2012, we can see an email chain between Larry Summers and Epstein discussing "out of the box thinking on financial system"
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02001903?view=inbox")[EFTA02001903]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA02001903")[
+  #email-subquote("Epstein")[
     who would enjoy a get together with gates„ discussing more out of box thinking on financial system
+  ]
 
-
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     When? Me maybe? Rogoff? Max stone from DEShaw.
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     Lucas Papademos -- Patrick Honohan Vitor Gaspar -- Adair Turner, Paul de Gruaw
     Olvier Blanchard, rogoff you. ? thoughts?
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Papa demos is bureaucrat. Turner is lefty. Smartest Brit is haldane. Need some private sector.
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     they were bills suggestion„ i think dalio and soros are goofy
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Depends what u want. System intellectual or current events and political constraints.
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     new, adventurous, bold, scale
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Dalio yes Monti no them
+  ]
 ]
 
 === 2013
@@ -566,17 +650,18 @@ In September 30th 2012, we can see an email chain between Larry Summers and Epst
 
 On Febuary 28th 2013, we see an introduction being made. Epstein is introduced to Joichi (Joi) Ito
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02521253?view=inbox")[EFTA02521253]])[
-  #text(weight: "bold")[REDACTED]:
+#jmail("EFTA02521253")[
+  #email-subquote("REDACTED")[
     Intro!
 
     Xo
+  ]
 ]
 
 Seems this introduction was facilitated via Joi's assistant Mika, we can see evidence of this in subsequent emails:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01902444?view=inbox")[EFTA01902444]])[
-  #text(weight: "bold")[Mika]:
+#jmail("EFTA01902444")[
+  #email-subquote("Mika")[
     Hi Jeff, Joi would be available next in NYC on April 30.
 
     After that, he will be back on May 22-25.
@@ -590,24 +675,26 @@ Seems this introduction was facilitated via Joi's assistant Mika, we can see evi
 
     Mika Tanaka (Ms)
     Assistant to Joi Ito, Director
+  ]
 ]
 
 ==== How goes Mongolia
 
 On May 16th we see an email from Larry Summers to Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01973636?view=inbox")[EFTA01973636]])[
-  #text(weight: "bold")[Summers]:
+#jmail("EFTA01973636")[
+  #email-subquote("Summers")[
     I spoke for your friend Leon black s investor event today. Thought of you.
     How goes Mongolia etc?
+  ]
 ]
 
 ==== Joi's Dinner w/ Epstein
 
 On May 23rd we see in an email chain that Joi really enjoyed his dinner w/ Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02569933?view=inbox")[EFTA02569933]])[
-  #text(weight: "bold")[Joi]:
+#jmail("EFTA02569933")[
+  #email-subquote("Joi")[
     Hi Jeffrey.
 
     Thanks for a really enjoyable conversation and your hospitali=y tonight.
@@ -617,40 +704,45 @@ On May 23rd we see in an email chain that Joi really enjoyed his dinner w/ Epste
     turf. ;-)
 
     Joi
+  ]
 ]
 
 ==== The Crypto Prize
 
 On July 10th, we can see Epstein offer a prize to the crypto community for \$100k or any amount of Joi's choosing.
 
-#quote(attribution: [#link("https://jmail.world/thread/vol00009-efta00873510-pdf?view=inbox")[EFTA00873510]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("vol00009-efta00873510-pdf")[
+  #email-subquote("Epstein")[
     thanks, if you think it would work throw out to the crypto community a 100k prize or any amount you choose , to find useful bio crypto research, the immune system as signal analysis, . 
     dna as cyphertext. ? are cell signals , encoded, . do you need multiple cells to complete a signal - a form of quorum sensing, is schooling( fish ) a good example of deception , only capable by group behavior.. camouflage , masking, decoding pheromones, ( chemcal , eletctrical topological ), prizes competitions , awards rewards, I will help
+  ]
 ]
 
 ==== It's Nice Having Tomorrows' News Today
 
 On October 2nd 2013, we see a conversation between Joi & Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01951185?view=inbox")[EFTA01951185]])[
-  #text(weight: "bold")[Joi]:
+#jmail("EFTA01951185")[
+  #email-subquote("Joi")[
     http://techcrunch.com/2013/10/02/fbi-seize-deep-web-marketplace-silk-road-arrest-owner/
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     its nice having tomoorw news today.? no?
+  ]
 ]
 
 ==== Summers's Conversation in Aspen
 
 On October 8th we see an email from from Larry Summers to Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02576599?view=inbox")[EFTA02576599]])[
-  #text(weight: "bold")[Summers]:
+#jmail("EFTA02576599")[
+  #email-subquote("Summers")[
     Lisa trailer has been modified. You were right.
     I had good convo w Ehud in aspen. Hope we get to collaborate on something before too long.
     See you soon
     L
+  ]
 ]
 
 ==== The Gerasimov Doctrine
@@ -671,8 +763,8 @@ To summarize the doctrine and identify some crucial bits relevant to this paper 
 
 On January 4th 2014 we see an email from Larry Summers, seemingly calling in favour from Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02671705?view=inbox")[EFTA02671705]])[
-  #text(weight: "bold")[Summers]:
+#jmail("EFTA02671705")[
+  #email-subquote("Summers")[
     Kelly friendly who has worked with me on and off since the 1990s on press a=d other things finds herself stranded on st Thomas with her husband and tw= daughters facing eviction from a western hotel. ( best westerns make holi=ay inns look like the 4 seasons). No flight available until Thursday.
 
     R u or anyone u know going back privately anytime soon?
@@ -682,19 +774,23 @@ On January 4th 2014 we see an email from Larry Summers, seemingly calling in fav
     Hope all is well
 
     Happy new year.
+  ]
 ]
 
 We also see a new discussion take place between Summers and Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01940275?view=inbox")[EFTA01940275]])[
-  #text(weight: "bold")[Summers]:
+#jmail("EFTA01940275")[
+  #email-subquote("Summers")[
     In your role as mr. Money do you have views?
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     many, I ). aiding and abetting money laundering. 2 transmiting money without a license 3 . patriot act violations. 4. structuring. 5 a good idea that limits outstanding by math instead of a commodity, or fiat. 6 more for in person. . 7 can you meet rothschild this week. in ny?
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Which Rothschild is this?
+  ]
 ]
 
 ==== A Favour for A Favour for A Favour
@@ -707,11 +803,11 @@ It's important to note some significant connections here w/ Larry and Epstein:
 2. Then he was a professor at Harvard University.
 3. Not only does Epstein have a history w/ Harvard - so does Netanyahu.
 
-#quote(attribution: [#link("https://www.thecrimson.com/article/2026/2/3/jeffrey-epstein-cambridge-house/")[Jeffrey Epstein Rented a Home Near Harvard in the Early 1990s, Records Show] Harvard Crimson, February 3rd 2026])[
+#news-article("https://www.thecrimson.com/article/2026/2/3/jeffrey-epstein-cambridge-house/", "Jeffrey Epstein Rented a Home Near Harvard in the Early 1990s, Records Show", "Harvard Crimson", "February 3rd 2026")[
   A former housekeeper and newly released Justice Department files describe sporadic stays and a small circle of visitors at a house Epstein rented just minutes from campus.
 ]
 
-#quote(attribution: [#link("https://news.mit.edu/1996/netanyahu-0605")[Professor recalls Netanyahu's intense studies in three fields] MIT News, June 5th 1996])[
+#news-article("https://news.mit.edu/1996/netanyahu-0605", "MIT News", "Professor recalls Netanyahu's intense studies in three fields", "June 5th 1996")[
   .....
   At one point, Mr. Netanyahu told MIT professors he hoped to use his
   combined studies in management and architecture towards alleviating
@@ -722,63 +818,74 @@ It's important to note some significant connections here w/ Larry and Epstein:
 
 On Nov 13th 2014, we can see an email chain begin to form between Summers and Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02595872?view=inbox")[EFTA02595872]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA02595872")[
+  #email-subquote("Epstein")[
     when you get a chance I need to speak to you about p=etry
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Good or bad news
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     the question is does harvard have a problem if the m=ney comes for My foundation, with my name. everything else car=ies with it risk to me. diverting funds, income tax imputed et=.
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Don't know. Might and gossip risk. What about giving to tv=station or film makers cooperative or u invest in Lisa production company?
+  ]
 ]
 
 Clearly they are trying to make a donation in Summers's interests. This deal seems shady.
 
 On November 17th, we can see a follow up email chain form between Summers and Epstein:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA01747601?view=inbox")[EFTA01747601]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA01747601")[
+  #email-subquote("Epstein")[
     harvard ok with donation?
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Epstein")[
     Asking will generate much discussion and people who don't like Lis= and me will go to town. If u are donor can we do the filmmaker coop=or tv station.
+  ]
 ]
 
 Between November 19th through the 23rd we can see Epstein and Summers trying to execute this call:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02402539?view=inbox")[EFTA02402539]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA02402539")[
+  #email-subquote("Epstein")[
     did I miss your call
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     I will call am when not w Lisa
+  ]
 ]
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02361604?view=inbox")[EFTA02361604]])[ ]
+#jmail("EFTA02361604")[ ]
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02596262?view=inbox")[EFTA02596262]])[ ]
+#jmail("EFTA02596262")[ ]
 
 ===== Joi Ito
 
 On December 10th, we see a new email chain form between Epstein, Summers & Ito:
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02597216?view=inbox")[EFTA02597216]])[
-  #text(weight: "bold")[Epstein]:
+#jmail("EFTA02597216")[
+  #email-subquote("Epstein")[
     joi larry larry joi
+  ]
 
-  #text(weight: "bold")[Ito]:
+  #email-subquote("Joi")[
     Thanks Jeffrey.
     Hi Larry.
     It was great meeting you. Really enjoyed your comments and your advice! Would love to connect again and introduce you to my bitcoin kids.
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
     Joi,
     It was great to meet u. I really enjoyed our convo and hope we can spend more time together.
     Bitcoin too.
+  ]
 ]
 
 One can interpret this as Epstein cashing in on his donation as a favour to connect Summers to Ito.
@@ -790,43 +897,44 @@ I am positive that the Tom p they are talking about is Tom Pritzker.
 
 More on him later.
 
-#quote(attribution: [#link("https://jmail.world/thread/EFTA02515141?view=inbox")[EFTA02515141]])[
-  #text(weight: "bold")[Summers]:
+#jmail("EFTA02515141")[
+  #email-subquote("Summers")[
     I hear u are spying on trips and sending pictures to my wife!
     Davos coming up.
     Are Kazakhs or Mongols there?
+  ]
 
-  #text(weight: "bold")[Summers]:
+  #email-subquote("Summers")[
    Is Tom p the villain
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     it apears similar to the north koreans hack of sony
+  ]
 
-  #text(weight: "bold")[Epstein]:
+  #email-subquote("Epstein")[
     Would a nolo plea suffice. K and m I'll ask
+  ]
 ]
 
-#pagebreak()
+]
 
 #glossary(
-  title: "Glossary",
   sort: true,
   show-all: true,
 )
-
-#pagebreak()
 
 = People
 
 == Brock Pierce
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Brock_Pierce")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Brock_Pierc")[
   Brock Jeffrey Pierce is an American entrepreneur in the cryptocurrency industry who co-founded Tether.
 ]
 
 == Gavin Andresen
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Gavin_Andresen")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Gavin_Andresen")[
   Gavin Andresen (formerly Gavin Bell) is a software developer known for his involvement with bitcoin.
   ....
   Originally a developer of 3D graphics and virtual reality software, Andresen became involved in developing products for the bitcoin market in 2010 and was declared by himself as the lead developer of the reference implementation for bitcoin client software after Satoshi Nakamoto departed silently.[2] In 2012, Andresen founded the Bitcoin Foundation, and by 2014, left his software development role to concentrate on the Foundation.
@@ -834,7 +942,7 @@ More on him later.
 
 == Jason Calacanis
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Jason_Calacanis")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Jason_Calacanis")[
   Jason McCabe Calacanis is a podcaster, American Internet entrepreneur, angel investor, and author.
   His first company was part of the dot-com era in New York.
   ....
@@ -843,14 +951,14 @@ More on him later.
 
 == Jem Bendell
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Jem_Bendell")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Jem_Bendell")[
   Jem Bendell is an emeritus professor of sustainability leadership with the University of Cumbria in the UK.
   He is best known for originating in 2018 the concept of "deep adaptation" for individuals and communities anticipating (or already coping with) the consequences of ongoing climate change.
 ]
 
 == Joichi Ito
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Joi_Ito")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Joi_Ito")[
   Joichi Ito is a Japanese entrepreneur and venture capitalist. 
   He is the president of Chiba Institute of Technology.
   He is on the board of directors for the Gelephu Mindfulness City in Bhutan where he is also chairman of the Gelephu Investment Development Corporation (GIDC).
@@ -859,19 +967,15 @@ More on him later.
 
 == Larry Summers
 
-#quote(attribution: [#link("https://en.wikipedia.org/wiki/Larry_Summers")[Wikipedia]])[
+#wikipedia("https://en.wikipedia.org/wiki/Larry_Summers")[
   Lawrence Henry Summers is an American economist.
   He served as the 71st United States Secretary of the Treasury from 1999 to 2001, the 27th president of Harvard University from 2001 to 2006, and the eighth director of the National Economic Council from 2009 to 2010.
   He was the Charles W. Eliot University Professor at Harvard Kennedy School until his resignation in February 2026.
 ]
 
-#pagebreak()
-
 = More to Come
 
 There is more to come, stay tuned. This is just the beginning.
-
-#pagebreak()
 
 = Credits
 
